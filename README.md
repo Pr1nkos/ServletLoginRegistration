@@ -7,11 +7,15 @@
 - `service/validation/` — валидаторы логина и пароля
 - `dao/` — `BaseDAO` с файловым хранилищем
 
-**Стек:** Java 21, Jakarta Servlet / JSTL, Maven (WAR), Jackson. Деплой на Tomcat 10+.
+**Стек:** Java 21, Jakarta Servlet / JSTL, Maven (WAR), Jackson. Деплой на Tomcat 10.1+.
 
 ## Сборка и запуск
 
 ```bash
 mvn clean package
-# скопируйте target/*.war в webapps/ вашего Tomcat 10+
+# скопируйте target/*.war в webapps/ вашего Tomcat 10.1+
 ```
+
+## Сессии
+
+Tomcat использует только cookie с HttpOnly для идентификатора сессии. Тайм-аут бездействия составляет 30 минут. Клиенту нужны cookie. Для HTTPS включите Secure и настройте SameSite в контейнере. Проверка дескриптора из корня проекта — `python -m unittest discover -s tests` (Python 3.9+).
